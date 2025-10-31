@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pets & Jack — Vitrina Socios Premium</title>
+<link rel="icon" href="logo-pets-jack.jpeg" type="image/jpeg">
+<style>
+  :root{
+    --brand:#f29a2e; --brand-2:#ffcc80; --ink:#1e1a16; --muted:#6d5f54; --paper:#fff9f2;
+    --card:#ffffff; --stroke:#eadfd2; --radius:16px; --shadow:0 12px 30px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background: radial-gradient(900px 400px at 0% 0%, #fff1e0 0%, transparent 60%), 
+                radial-gradient(900px 400px at 100% 10%, #fff1e0 0%, transparent 60%), var(--paper);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:auto;padding:22px}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;
+       border:1px solid var(--stroke);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);
+       border-radius:14px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:50;}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+  .logo-img{height:40px;width:auto;border-radius:8px;object-fit:contain;}
+  .nav a.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;
+             border:1px solid var(--stroke);background:#fff}
+  .nav a.btn.primary{background:linear-gradient(180deg,var(--brand),#ffb649);color:#fff;
+                     border-color:transparent;font-weight:800}
+  .hero{margin-top:18px;padding:22px;border:1px solid var(--stroke);border-radius:var(--radius);
+        background:linear-gradient(180deg,#fff 0%,#fff7ea 100%);box-shadow:var(--shadow);display:grid;gap:10px}
+  .hero h1{margin:0;font-size:clamp(24px,4vw,40px);line-height:1.1}
+  .hero p{margin:0;color:var(--muted)}
+  .shipping{margin-top:10px;padding:12px 16px;border:1px solid var(--stroke);border-radius:12px;
+            background:linear-gradient(90deg,#fff1df,#ffe9cc);display:flex;align-items:center;gap:10px;font-weight:800}
+  .shipping b{color:#a45d00}
+  .perks{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:8px 12px;border-radius:999px;border:1px dashed var(--stroke);background:#fff;font-weight:600}
+  .chip.ok{border-style:solid;border-color:transparent;background:rgba(242,154,46,.12)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+           padding:12px;margin-top:16px;border:1px solid var(--stroke);border-radius:12px;background:#fff;box-shadow:var(--shadow);}
+  .left,.right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search,.sort{border:1px solid var(--stroke);border-radius:10px;background:#fff;padding:8px 10px;font-weight:600;}
+  .search{min-width:240px}
+  .badge-plan{display:inline-flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;background:#fff;border:1px solid var(--stroke)}
+  .toggle{display:inline-flex;border:1px solid var(--stroke);border-radius:999px;overflow:hidden}
+  .toggle button{padding:8px 12px;border:0;background:#fff;font-weight:800;cursor:pointer}
+  .toggle button.active{background:linear-gradient(180deg,var(--brand),#ffb649);color:#fff}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{padding:8px 12px;border:1px solid var(--stroke);border-radius:999px;background:#fff;cursor:pointer;font-weight:800}
+  .pill.active{background:linear-gradient(180deg,#ffe0b3,#ffd699);border-color:#ffc680}
+  .grid{margin-top:18px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .card{border:1px solid var(--stroke);border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+        overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+  .media{aspect-ratio:16/10;background:linear-gradient(135deg,#fff6e9 0%,#ffe3bf 100%);
+         display:grid;place-items:center;color:#9f6b2f;font-weight:800;position:relative}
+  .badge{position:absolute;top:10px;left:10px;padding:8px 10px;border-radius:999px;
+         background:linear-gradient(180deg,var(--brand),#ffb649);color:#fff;font-weight:900;font-size:12px;}
+  .body{padding:14px;display:grid;gap:8px}
+  .title{font-weight:900;font-size:16px}
+  .meta{color:var(--muted);font-size:13px}
+  .price{display:flex;align-items:baseline;gap:10px}
+  .now{font-size:22px;font-weight:900}
+  .before{color:#9c8e82;text-decoration:line-through;font-weight:700}
+  .cta{margin-top:auto;display:flex;gap:10px;padding-top:6px}
+  .btn{flex:1;text-align:center;padding:10px 12px;border-radius:10px;border:1px solid var(--stroke);background:#fff;font-weight:800;cursor:pointer}
+  .btn.buy{background:linear-gradient(180deg,var(--brand),#ffb649);color:#fff;border-color:transparent}
+  .empty{text-align:center;color:var(--muted);padding:28px}
+  footer{margin:24px 0 14px;color:var(--muted);font-size:13px;text-align:center}
+  .wapp{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;
+        padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--stroke);box-shadow:var(--shadow);font-weight:800}
+  .wapp strong{color:var(--brand)}
+</style>
+</head>
+<body>
+<a class="wapp" href="https://wa.me/56993525112?text=Hola%20Pets%20%26%20Jack%2C%20quiero%20comprar%20como%20SOCIO" target="_blank">💬 <strong>WhatsApp</strong></a>
+
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand">
+      <img class="logo-img" src="logo-pets-jack.jpeg" alt="Pets & Jack">
+      <div>Pets & Jack · Vitrina Socios</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#catalogo">Ver catálogo</a>
+      <a class="btn primary" href="#membresias">Hazte socio</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="membresias">
+    <h1>Descuentos reales para tu peludo: <span style="color:var(--brand)">Classic</span> & <span style="color:var(--brand)">Elite</span></h1>
+    <p>Precios públicos y de socios en vivo. Compra rápida por WhatsApp.</p>
+    <div class="shipping">🚚 <b>Envíos gratis en Peñaflor, Talagante, Padre Hurtado e Isla de Maipo.</b></div>
+    <div class="perks">
+      <span class="chip">–5% Classic</span>
+      <span class="chip">–10% Elite</span>
+      <span class="chip ok">Envío 24–48h</span>
+      <span class="chip">Soporte por WhatsApp</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="left">
+      <div class="badge-plan">Plan:
+        <span class="toggle">
+          <button class="active" data-plan="publico">Público</button>
+          <button data-plan="classic">Classic</button>
+          <button data-plan="elite">Elite</button>
+        </span>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Buscar (marca, formato, kg)…">
+    </div>
+    <div class="right">
+      <div class="filters" id="filters">
+        <button class="pill active" data-cat="Todos">🧾 Todos</button>
+        <button class="pill" data-cat="Adulto">🐕 Adulto</button>
+        <button class="pill" data-cat="Cachorro">🐶 Cachorro</button>
+        <button class="pill" data-cat="Gatos">🐈 Gatos</button>
+      </div>
+      <select class="sort" id="sort">
+        <option value="rel">Más relevantes</option>
+        <option value="az">A-Z</option>
+        <option value="za">Z-A</option>
+        <option value="low">Menor precio</option>
+        <option value="high">Mayor precio</option>
+      </select>
+    </div>
+  </div>
+
+  <section id="catalogo" class="grid"></section>
+
+  <footer>
+    <p>Precios y beneficios exclusivos para miembros con membresía activa.</p>
+    <p>Imágenes referenciales. Stock sujeto a disponibilidad.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {nombre:"Nómade Adulto 20kg",precio:35000,classic:33250,elite:31500,categoria:"Adulto"},
+  {nombre:"Dog Chow Cachorro 15kg",precio:38990,classic:37000,elite:35000,categoria:"Cachorro"},
+  {nombre:"Cat Chow Adulto 8kg",precio:32990,classic:31300,elite:29700,categoria:"Gatos"},
+  {nombre:"Nómade Razas Pequeñas 10kg",precio:21000,classic:20000,elite:19000,categoria:"Adulto"},
+  {nombre:"Dogui Adulto 20kg",precio:28000,classic:26600,elite:25200,categoria:"Adulto"},
+  {nombre:"Proplan Gato Adulto 7.5kg",precio:54000,classic:51300,elite:48600,categoria:"Gatos"}
+];
+
+let state={plan:'publico',q:'',sort:'rel',cat:'Todos'};
+const $=sel=>document.querySelector(sel);
+const $$=sel=>Array.from(document.querySelectorAll(sel));
+const money=n=>n==null?"":n.toLocaleString('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0});
+const by=k=>(a,b)=>(a[k]??'').toString().localeCompare((b[k]??'').toString(),'es',{numeric:true});
+const byNum=k=>(a,b)=>(a[k]??Infinity)-(b[k]??Infinity);
+
+function withinCat(p){return state.cat==='Todos'||(p.categoria||'').toLowerCase()===state.cat.toLowerCase();}
+
+function cardHTML(p,plan){
+  const map={
+    publico:{now:p.precio,label:'Público'},
+    classic:{now:p.classic,label:'Classic'},
+    elite:{now:p.elite,label:'Elite'}
+  };
+  const sel=map[plan];
+  const showBefore=plan!=='publico'&&sel.now<p.precio;
+  const badge=showBefore?`<span class="badge">-${Math.round((1-sel.now/p.precio)*100)}%</span>`:"";
+  const url=`https://wa.me/56993525112?text=Hola,%20quiero%20comprar%20${encodeURIComponent(p.nombre)}%20como%20${sel.label}.%20Precio%20${money(sel.now)}.`;
+  return `<article class="card">
+    <div class="media">${badge} Imagen</div>
+    <div class="body">
+      <div class="title">${p.nombre}</div>
+      <div class="meta"><span class="plan-tag">Plan: ${sel.label}</span> · ${p.categoria}</div>
+      <div class="price"><div class="now">${money(sel.now)}</div>${showBefore?`<div class="before">${money(p.precio)}</div>`:""}</div>
+      <div class="cta">
+        <a class="btn buy" href="${url}" target="_blank">Comprar</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  let items=DATA.filter(withinCat);
+  if(state.q){const q=state.q.toLowerCase();items=items.filter(p=>p.nombre.toLowerCase().includes(q));}
+  if(state.sort==='az')items.sort(by('nombre'));
+  if(state.sort==='za')items.sort(by('nombre')).reverse();
+  if(state.sort==='low')items.sort(byNum(state.plan==='publico'?'precio':state.plan));
+  if(state.sort==='high')items.sort(byNum(state.plan==='publico'?'precio':state.plan)).reverse();
+  $('#catalogo').innerHTML=items.length?items.map(p=>cardHTML(p,state.plan)).join(''):`<div class='empty'>Sin resultados</div>`;
+}
+$('.toggle').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  $$('.toggle button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  state.plan=e.target.dataset.plan;render();
+});
+$('#q').addEventListener('input',e=>{state.q=e.target.value.trim();render();});
+$('#sort').addEventListener('change',e=>{state.sort=e.target.value;render();});
+$('#filters').addEventListener('click',e=>{
+  if(!e.target.classList.contains('pill'))return;
+  $$('#filters .pill').forEach(p=>p.classList.remove('active'));
+  e.target.classList.add('active');
+  state.cat=e.target.dataset.cat;render();
+});
+render();
+</script>
+</body>
+</html>
